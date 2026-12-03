@@ -134,7 +134,7 @@ async function main() {
 
   const hostRe = new RegExp(ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[/"\'#?])', 'g');
   for (const [p, html] of pages) {
-    let out = rewrite(html).replace(hostRe, '');
+    let out = rewrite(html).replace(hostRe, '').replace(/\s(integrity|crossorigin)="[^"]*"/g, '');
     out = out.replace('</head>', EXTRA_CSS + '</head>');
     const file = p === '/' ? join(OUT, 'index.html')
       : p === '/404' ? join(OUT, '404.html')
